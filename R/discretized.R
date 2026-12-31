@@ -16,7 +16,7 @@
 #' @param distname character string giving the name of the baseline continuous distribution, without the \code{d}, \code{p}, \code{q} or \code{r} prefix (for example, \code{"weibull"} or \code{"gamma"}).
 #' @param name character string giving the name of the discretized distribution. The default adds the letter \code{d} to \code{distname}; for example, \code{"dweibull"} for the discrete Weibull distribution.
 #'
-#' @return A named list with four functions, whose names are \code{name} preceded by \code{d}, \code{p}, \code{q} and \code{r}. For \code{distname = "weibull"}, they are \code{ddweibull}, \code{pdweibull}, \code{qdweibull} and \code{rdweibull}. After the first argument (\code{x}, \code{q}, \code{p} or \code{n}) and the parameters, the arguments are \code{log} for the first function, \code{lower.tail} for the second, and \code{lower.tail} and \code{log.p} for the third.
+#' @return A named list with four functions, whose names are \code{name} preceded by \code{d}, \code{p}, \code{q} and \code{r}. For \code{distname = "weibull"}, they are \code{ddweibull}, \code{pdweibull}, \code{qdweibull} and \code{rdweibull}. After the first argument (\code{x}, \code{q}, \code{p} or \code{n}) and the parameters, the arguments are \code{log} for the first function, and \code{lower.tail} and \code{log.p} for the second and the third.
 #'
 #' @seealso \code{\link{ddiscretized}}, \code{\link{pdiscretized}}, \code{\link{qdiscretized}}, \code{\link{rdiscretized}}, \code{\link{summary_discretized}}.
 #'
@@ -94,9 +94,9 @@ discretized <- function(distname, name = paste("d", distname, sep = ""))
   {
     do.call(ddiscretized, c(list(x = x, distname = distname, log = log), given(environment())))
   }
-  pfun <- function(q, lower.tail = TRUE)
+  pfun <- function(q, lower.tail = TRUE, log.p = FALSE)
   {
-    do.call(pdiscretized, c(list(q = q, distname = distname, lower.tail = lower.tail), given(environment())))
+    do.call(pdiscretized, c(list(q = q, distname = distname, lower.tail = lower.tail, log.p = log.p), given(environment())))
   }
   qfun <- function(p, lower.tail = TRUE, log.p = FALSE)
   {

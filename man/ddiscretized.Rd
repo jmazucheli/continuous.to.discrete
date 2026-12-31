@@ -7,7 +7,7 @@
 ddiscretized(x, distname = "weibull", log = FALSE, ...)
 }
 \arguments{
-\item{x}{vector of integers at which the pmf is evaluated. Non-integer values are rounded down.}
+\item{x}{vector of integers at which the pmf is evaluated. Non-integer values have probability zero and give a warning.}
 
 \item{distname}{character string giving the name of the baseline continuous distribution, without the \code{d}, \code{p}, \code{q} or \code{r} prefix (for example, \code{"weibull"}, the default, for the discrete Weibull and \code{"gamma"} for the discrete gamma distribution).}
 
@@ -16,7 +16,7 @@ ddiscretized(x, distname = "weibull", log = FALSE, ...)
 \item{...}{parameters of the baseline continuous distribution, passed to its R functions. They should be given by name. Vectors of parameters are recycled as in the baseline functions.}
 }
 \value{
-A numeric vector with the values of the pmf or, if \code{log = TRUE}, their logarithms. The pmf is zero outside the support. Missing values in \code{x} give \code{NA}, and invalid parameters give \code{NaN}, usually with a warning.
+A numeric vector with the values of the pmf or, if \code{log = TRUE}, their logarithms. The pmf is zero outside the support, including at non-integer values of \code{x}, for which a warning is given. Missing values in \code{x} give \code{NA}, and invalid parameters give \code{NaN}, usually with a warning.
 }
 \description{
 Evaluates the probability mass function (pmf) of the discrete analogue of a continuous distribution, obtained by the method of Nakagawa and Osaki (1975).
@@ -25,6 +25,8 @@ Evaluates the probability mass function (pmf) of the discrete analogue of a cont
 Let \eqn{Y = \lfloor X \rfloor}{Y = floor(X)}, where \eqn{X} has the baseline distribution, with survival function \eqn{S(\cdot\mid\boldsymbol{\theta})}{S(.|\theta)}. The pmf of \eqn{Y} is
 \deqn{P(Y = k) = S(k\mid\boldsymbol{\theta}) - S(k+1\mid\boldsymbol{\theta}),}{P(Y = k) = S(k|\theta) - S(k + 1|\theta),}
 where \eqn{k = 0, 1, \ldots}{k = 0, 1, ...} for a baseline distribution on the positive real line and \eqn{k = 0, \pm 1, \pm 2, \ldots}{k = 0, +/-1, +/-2, ...} for one on the whole real line. In the left tail, the equivalent form \eqn{F(k+1\mid\boldsymbol{\theta}) - F(k\mid\boldsymbol{\theta})}{F(k + 1|\theta) - F(k|\theta)}, where \eqn{F = 1 - S}, is used to avoid loss of precision. If the pmf is smaller than the smallest positive number represented in double precision, zero is returned, or \code{-Inf} if \code{log = TRUE}.
+
+A value of \code{x} whose relative difference from an integer is at most \eqn{10^{-7}}{1e-7} is treated as that integer, since the difference is attributed to rounding error.
 
 The function \code{p<distname>} must exist and have a \code{lower.tail} argument; otherwise, an error is returned. The baseline distribution must be continuous. This is not checked: for a discrete baseline, such as \code{"pois"}, the results are not those of its discrete analogue.
 

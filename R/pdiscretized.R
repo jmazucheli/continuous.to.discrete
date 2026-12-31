@@ -16,14 +16,17 @@
 #' @param q vector of values at which the cdf is evaluated. Non-integer values are rounded down.
 #' @param distname character string giving the name of the baseline continuous distribution, without the \code{d}, \code{p}, \code{q} or \code{r} prefix (for example, \code{"weibull"}, the default, for the discrete Weibull and \code{"gamma"} for the discrete gamma distribution).
 #' @param lower.tail logical; if \code{TRUE} (default), probabilities are \eqn{P(Y \leq q)}{P(Y <= q)}; otherwise, \eqn{P(Y > q)}.
+#' @param log.p logical; if \code{TRUE}, the logarithms of the probabilities are returned.
 #' @param ... parameters of the baseline continuous distribution, passed to its R functions. They should be given by name. Vectors of parameters are recycled as in the baseline functions.
 #'
-#' @return A numeric vector with the values of the cdf or, if \code{lower.tail = FALSE}, of its complement. Missing values in \code{q} give \code{NA}, and invalid parameters give \code{NaN}, usually with a warning.
+#' @return A numeric vector with the values of the cdf or, if \code{lower.tail = FALSE}, of its complement. If \code{log.p = TRUE}, their logarithms are returned. Missing values in \code{q} give \code{NA}, and invalid parameters give \code{NaN}, usually with a warning.
 #'
 #' @seealso \code{\link{ddiscretized}}, \code{\link{qdiscretized}}, \code{\link{rdiscretized}}, \code{\link[stats]{Weibull}}.
 #'
 #' @details
 #' Let \eqn{Y = \lfloor X \rfloor}{Y = floor(X)}, where \eqn{X} has the baseline distribution, with cdf \eqn{F(\cdot\mid\boldsymbol{\theta})}{F(.|\theta)} and survival function \eqn{S = 1 - F}. For any integer \eqn{k}, \eqn{P(Y \leq k) = F(k+1\mid\boldsymbol{\theta})}{P(Y <= k) = F(k + 1|\theta)} and \eqn{P(Y > k) = S(k+1\mid\boldsymbol{\theta})}{P(Y > k) = S(k + 1|\theta)}. Each tail is computed directly from the baseline function, which preserves the precision of small probabilities.
+#'
+#' With \code{log.p = TRUE}, the logarithm is computed by \code{p<distname>} if this function has a \code{log.p} argument, as the R distribution functions, so that it is finite even when the probability is too small to be represented in double precision. Otherwise, the logarithm of the probability is taken, which is \code{-Inf} in this case.
 #'
 #' With \code{lower.tail = FALSE}, the probability is that of \eqn{Y > q}, as in the R distribution functions; \eqn{P(Y \geq k)}{P(Y >= k)} is obtained with \code{q = k - 1}.
 #'
@@ -47,6 +50,10 @@
 #' pdiscretized(-3:3, 'norm', mean = 0, sd = 2)
 #' pdiscretized(-3:3, 'norm', mean = 0, sd = 2, lower.tail = FALSE)
 #'
+#' ## logarithm of a probability smaller than the smallest positive number
+#'
+#' pdiscretized(100, 'norm', mean = 0, sd = 2, lower.tail = FALSE, log.p = TRUE)
+#'
 #' ## a user-defined baseline: one-parameter discrete Lindley distribution
 #'
 #' plindley <- function(q, theta, lower.tail = TRUE)
@@ -59,7 +66,7 @@
 #'
 #' @rdname pdiscretized
 #' @export
-pdiscretized <-  function(q, distname = 'weibull', lower.tail = TRUE, ...)
+pdiscretized <-  function(q, distname = 'weibull', lower.tail = TRUE, log.p = FALSE, ...)
 {
   if(!isTRUE(all(q == floor(q))))
   {
@@ -71,13 +78,10 @@ pdiscretized <-  function(q, distname = 'weibull', lower.tail = TRUE, ...)
 
   pcontinuous <- function(q, distname, ...) {do.call(pdistname, list(q, ...))}
 
-  if(lower.tail)
+  if(log.p && "log.p" %in% names(formals(get(pdistname, mode = "function"))))
   {
-    cdf <- pcontinuous(q + 1, pdistname, lower.tail = TRUE, ...)
+    return(pcontinuous(q + 1, pdistname, lower.tail = lower.tail, log.p = TRUE, ...))
   }
-  else
-  {
-    cdf <- pcontinuous(q + 1, pdistname, lower.tail = FALSE, ...)
-  }
-  return(cdf)
+  cdf <- pcontinuous(q + 1, pdistname, lower.tail = lower.tail, ...)
+  if(log.p) return(log(cdf)) else return(cdf)
 }
