@@ -22,15 +22,15 @@ library(continuous.to.discrete)
 
 ## The method
 
-Let $X$ be a continuous random variable with survival function $S(x \mid \boldsymbol{\theta}) = P(X \geq x)$, called here the baseline distribution. Following Nakagawa and Osaki (1975), its discrete analogue is $Y = \lfloor X \rfloor$, with probability mass function
+Let $X$ be a continuous random variable with survival function $S(x;\boldsymbol{\theta}) = P(X \geq x)$, called here the baseline distribution. Following Nakagawa and Osaki (1975), its discrete analogue is $Y = \lfloor X \rfloor$, with probability mass function
 
-$$P(Y = y) = S(y \mid \boldsymbol{\theta}) - S(y + 1 \mid \boldsymbol{\theta}),$$
+$$P(Y = y) = S(y;\boldsymbol{\theta}) - S(y + 1;\boldsymbol{\theta}),$$
 
 where $y$ is an integer. If $X$ is positive, the support of $Y$ is $\{0, 1, 2, \ldots\}$; if $X$ takes values on the whole real line, the support of $Y$ is the set of all integers. Chakraborty (2015) reviews this and other methods of discretization.
 
-The survival function is preserved at the integers, $P(Y \geq y) = S(y \mid \boldsymbol{\theta})$, but the mean is not. For a positive $X$,
+The survival function is preserved at the integers, $P(Y \geq y) = S(y;\boldsymbol{\theta})$, but the mean is not. For a positive $X$,
 
-$$E(Y) = \sum_{y = 1}^{\infty} S(y \mid \boldsymbol{\theta}),$$
+$$E(Y) = \sum_{y = 1}^{\infty} S(y;\boldsymbol{\theta}),$$
 
 which lies between $E(X) - 1$ and $E(X)$. This difference matters for the interpretation of the parameters, discussed below.
 

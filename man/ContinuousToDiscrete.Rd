@@ -7,9 +7,9 @@ Overview of the continuous.to.discrete package
 \description{
 Given a continuous distribution whose \eqn{d}, \eqn{p}, \eqn{q} and \eqn{r} functions follow the standard of R, this package provides the \eqn{d}, \eqn{p}, \eqn{q} and \eqn{r} functions of its discrete analogue. The support of the discrete analogue is the set of non-negative integers when the baseline distribution is defined on the positive real line, and the set of all integers when it is defined on the whole real line.
 
-Continuous random variables can be discretized by different methods; see Chakraborty (2015) for a survey. This package implements the method used by Nakagawa and Osaki (1975) to obtain the discrete Weibull distribution. For a continuous random variable \eqn{X} with survival function \eqn{S_X(x\mid\boldsymbol{\theta}) = P(X \geq x)}{S(x|\theta) = P(X >= x)}, the random variable \eqn{Y = \lfloor X \rfloor}{Y = floor(X)} has probability mass function
-\deqn{P(Y = y) = S_X(y\mid\boldsymbol{\theta}) - S_X(y+1\mid\boldsymbol{\theta}),}{P(Y = y) = S(y|\theta) - S(y + 1|\theta),}
-where \eqn{y} is an integer, \eqn{\boldsymbol{\theta}}{\theta} is the parameter vector of the baseline distribution and \eqn{\lfloor\cdot\rfloor}{floor} denotes the floor function. The survival function is preserved at the integers, that is, \eqn{P(Y \geq y) = S_X(y\mid\boldsymbol{\theta})}{P(Y >= y) = S(y|\theta)}.
+Continuous random variables can be discretized by different methods; see Chakraborty (2015) for a survey. This package implements the method used by Nakagawa and Osaki (1975) to obtain the discrete Weibull distribution. For a continuous random variable \eqn{X} with survival function \eqn{S_X(x;\boldsymbol{\theta}) = P(X \geq x)}{S(x; \theta) = P(X >= x)}, the random variable \eqn{Y = \lfloor X \rfloor}{Y = floor(X)} has probability mass function
+\deqn{P(Y = y) = S_X(y;\boldsymbol{\theta}) - S_X(y+1;\boldsymbol{\theta}),}{P(Y = y) = S(y; \theta) - S(y + 1; \theta),}
+where \eqn{y} is an integer, \eqn{\boldsymbol{\theta}}{\theta} is the parameter vector of the baseline distribution and \eqn{\lfloor\cdot\rfloor}{floor} denotes the floor function. The survival function is preserved at the integers, that is, \eqn{P(Y \geq y) = S_X(y;\boldsymbol{\theta})}{P(Y >= y) = S(y; \theta)}.
 
 Distributions discretized by this method in the literature include the Rayleigh (Roy, 2004), Burr XII and Pareto (Krishna and Pundir, 2009), inverse Weibull (Aghababaei Jazi et al., 2010), one-parameter Lindley (Gómez-Déniz and Calderín-Ojeda, 2011; Bakouch et al., 2014), gamma (Chakraborty and Chakravarty, 2012), generalized exponential of the second type (Nekoukhou et al., 2013) and inverse Rayleigh (Hussain and Ahmad, 2014) distributions.
 }
@@ -41,8 +41,8 @@ A complete analysis is shown in \code{vignette("discretized-distributions", pack
 
 \section{Properties}{
 Let \eqn{F_X}{F}, \eqn{Q_X}{Q} and \eqn{S_X}{S} be the cumulative distribution, quantile and survival functions of \eqn{X}. For any integer \eqn{y} and \eqn{0 < p < 1}, the functions of \eqn{Y} are
-\deqn{P(Y \leq y) = F_X(y+1\mid\boldsymbol{\theta}), \quad Q_Y(p) = \lceil Q_X(p\mid\boldsymbol{\theta}) \rceil - 1,}{P(Y <= y) = F(y + 1|\theta),  Q_Y(p) = ceiling(Q(p|\theta)) - 1,}
-\deqn{E(Y) = \sum_{y=1}^{\infty} S_X(y\mid\boldsymbol{\theta}) - \sum_{y=-\infty}^{0} F_X(y\mid\boldsymbol{\theta}).}{E(Y) = sum_{y >= 1} S(y|\theta) - sum_{y <= 0} F(y|\theta).}
+\deqn{P(Y \leq y) = F_X(y+1;\boldsymbol{\theta}), \quad Q_Y(p) = \lceil Q_X(p;\boldsymbol{\theta}) \rceil - 1,}{P(Y <= y) = F(y + 1; \theta),  Q_Y(p) = ceiling(Q(p; \theta)) - 1,}
+\deqn{E(Y) = \sum_{y=1}^{\infty} S_X(y;\boldsymbol{\theta}) - \sum_{y=-\infty}^{0} F_X(y;\boldsymbol{\theta}).}{E(Y) = sum_{y >= 1} S(y; \theta) - sum_{y <= 0} F(y; \theta).}
 
 The mean is not preserved: \eqn{E(X) - 1 < E(Y) \leq E(X)}{E(X) - 1 < E(Y) <= E(X)} when \eqn{E(X)} is finite. The parameters keep their meaning for \eqn{X}, but not necessarily for \eqn{Y}.
 }

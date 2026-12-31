@@ -22,9 +22,9 @@ A numeric vector with the values of the pmf or, if \code{log = TRUE}, their loga
 Evaluates the probability mass function (pmf) of the discrete analogue of a continuous distribution, obtained by the method of Nakagawa and Osaki (1975).
 }
 \details{
-Let \eqn{Y = \lfloor X \rfloor}{Y = floor(X)}, where \eqn{X} has the baseline distribution, with survival function \eqn{S(\cdot\mid\boldsymbol{\theta})}{S(.|\theta)}. The pmf of \eqn{Y} is
-\deqn{P(Y = k) = S(k\mid\boldsymbol{\theta}) - S(k+1\mid\boldsymbol{\theta}),}{P(Y = k) = S(k|\theta) - S(k + 1|\theta),}
-where \eqn{k = 0, 1, \ldots}{k = 0, 1, ...} for a baseline distribution on the positive real line and \eqn{k = 0, \pm 1, \pm 2, \ldots}{k = 0, +/-1, +/-2, ...} for one on the whole real line. In the left tail, the equivalent form \eqn{F(k+1\mid\boldsymbol{\theta}) - F(k\mid\boldsymbol{\theta})}{F(k + 1|\theta) - F(k|\theta)}, where \eqn{F = 1 - S}, is used to avoid loss of precision. If the pmf is smaller than the smallest positive number represented in double precision, zero is returned, or \code{-Inf} if \code{log = TRUE}.
+Let \eqn{Y = \lfloor X \rfloor}{Y = floor(X)}, where \eqn{X} has the baseline distribution, with survival function \eqn{S(\cdot;\boldsymbol{\theta})}{S(.; \theta)}. The pmf of \eqn{Y} is
+\deqn{P(Y = k) = S(k;\boldsymbol{\theta}) - S(k+1;\boldsymbol{\theta}),}{P(Y = k) = S(k; \theta) - S(k + 1; \theta),}
+where \eqn{k = 0, 1, \ldots}{k = 0, 1, ...} for a baseline distribution on the positive real line and \eqn{k = 0, \pm 1, \pm 2, \ldots}{k = 0, +/-1, +/-2, ...} for one on the whole real line. In the left tail, the equivalent form \eqn{F(k+1;\boldsymbol{\theta}) - F(k;\boldsymbol{\theta})}{F(k + 1; \theta) - F(k; \theta)}, where \eqn{F = 1 - S}, is used to avoid loss of precision. If the pmf is smaller than the smallest positive number represented in double precision, zero is returned, or \code{-Inf} if \code{log = TRUE}.
 
 A value of \code{x} whose relative difference from an integer is at most \eqn{10^{-7}}{1e-7} is treated as that integer, since the difference is attributed to rounding error.
 
