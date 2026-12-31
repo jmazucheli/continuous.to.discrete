@@ -1,0 +1,15 @@
+# R and RStudio files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.DS_Store
+
+# Build and check output
+*.tar.gz
+*.Rcheck/
+/doc/
+/Meta/
+
+# Local material, not part of the package
+/paper/

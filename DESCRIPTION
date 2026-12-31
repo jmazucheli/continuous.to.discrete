@@ -1,0 +1,25 @@
+Package: continuous.to.discrete
+Type: Package
+Title: Discrete Analogues of Continuous Distributions
+Version: 1.2.0
+License: GPL (>= 2)
+Date: 2026-12-31
+Authors@R: person("Josmar", "Mazucheli", role = c("aut", "cre"), email = "jmazucheli@gmail.com")
+Description: Evaluates the probability mass function, the cumulative distribution
+    function and the quantile function, and generates random deviates, of the
+    discrete analogue of a continuous distribution. The discrete analogue preserves
+    the survival function of the baseline distribution at the integers, following
+    the method used by Nakagawa and Osaki (1975) <doi:10.1109/TR.1975.5214915>.
+    The baseline can be a continuous distribution whose functions follow the 'd',
+    'p', 'q' and 'r' standard of R, with a 'lower.tail' argument. The four functions of
+    the discrete analogue can also be generated with the parameters of the baseline
+    distribution as explicit arguments, for use with packages such as 'fitdistrplus'.
+    The mean and probabilities of a fitted distribution are estimated with confidence
+    intervals obtained by the delta method.
+Depends: R (>= 3.0.2)
+Imports: stats
+Suggests: fitdistrplus (>= 1.0-6), knitr, rmarkdown, testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Encoding: UTF-8
+Config/roxygen2/version: 8.1.0
