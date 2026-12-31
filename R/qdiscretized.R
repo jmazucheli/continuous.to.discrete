@@ -28,7 +28,7 @@
 #'
 #' For \eqn{p = 0} and \eqn{p = 1}, the limits of the support are returned, which can be infinite; for example, 0 and 9 for the uniform distribution on \eqn{(0, 10)}. With \code{log.p = TRUE}, \code{p} is replaced by \code{exp(p)}, so that values below about \eqn{-745} are treated as \eqn{p = 0}.
 #'
-#' The function \code{q<distname>} must exist and have a \code{lower.tail} argument; otherwise, an error is returned. If \code{p<distname>} also exists, it is used to correct rounding errors in the quantile. The baseline distribution must be continuous. This is not checked: for a discrete baseline, such as \code{"pois"}, the results are not those of its discrete analogue.
+#' The function \code{q<distname>} must exist and have a \code{lower.tail} argument; otherwise, an error is returned. It is searched for as R does with any function: first where the call is made, which can be the inside of another function, and then in the workspace and in the attached packages. If \code{p<distname>} also exists, it is used to correct rounding errors in the quantile. The baseline distribution must be continuous. This is not checked: for a discrete baseline, such as \code{"pois"}, the results are not those of its discrete analogue.
 #'
 #' This function only returns values of the quantile function. To obtain the quantile function itself, with the parameters of the baseline distribution as arguments, as required by packages such as \pkg{fitdistrplus}, use \code{\link{discretized}}.
 #'
@@ -54,21 +54,21 @@
 qdiscretized <-  function(p, distname = 'weibull', lower.tail = TRUE, log.p = FALSE, ...)
 {
   qdistname <- paste("q", distname, sep = "")
-  check_baseline(qdistname)
+  env <- check_baseline(qdistname, parent.frame())
 
-  qcontinuous <-   function(p, distname, ...) {do.call(qdistname, list(p, ...))}
+  qcontinuous <-   function(p, distname, ...) {do.call(qdistname, list(p, ...), envir = env)}
   if(log.p) p <- exp(p)
 
   ## smallest integer k such that P(Y <= k) = F(k + 1) >= p
   qtf <- ceiling(qcontinuous(p, distname, lower.tail = lower.tail, ...)) - 1
 
   ## the baseline quantile may miss an integer by rounding error: check against the cdf
-  if (exists(paste("p", distname, sep = ""), mode = "function"))
+  if (exists(paste("p", distname, sep = ""), envir = env, mode = "function"))
   {
     fuzz <- 64 * .Machine$double.eps
     reached <- function(k)
     {
-      prob <- suppressWarnings(pdiscretized(k, distname, lower.tail = lower.tail, ...))
+      prob <- suppressWarnings(do.call(pdiscretized, list(k, distname, lower.tail = lower.tail, ...), envir = env))
       if(lower.tail) prob >= p * (1 - fuzz) else prob <= p * (1 + fuzz)
     }
     down <- which(is.finite(qtf) & reached(qtf - 1))

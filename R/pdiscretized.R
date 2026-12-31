@@ -30,7 +30,7 @@
 #'
 #' With \code{lower.tail = FALSE}, the probability is that of \eqn{Y > q}, as in the R distribution functions; \eqn{P(Y \geq k)}{P(Y >= k)} is obtained with \code{q = k - 1}.
 #'
-#' The function \code{p<distname>} must exist and have a \code{lower.tail} argument; otherwise, an error is returned. The baseline distribution must be continuous. This is not checked: for a discrete baseline, such as \code{"pois"}, the results are not those of its discrete analogue.
+#' The function \code{p<distname>} must exist and have a \code{lower.tail} argument; otherwise, an error is returned. It is searched for as R does with any function: first where the call is made, which can be the inside of another function, and then in the workspace and in the attached packages. The baseline distribution must be continuous. This is not checked: for a discrete baseline, such as \code{"pois"}, the results are not those of its discrete analogue.
 #'
 #' This function only returns values of the cumulative distribution function. To obtain the cumulative distribution function itself, with the parameters of the baseline distribution as arguments, as required by packages such as \pkg{fitdistrplus}, use \code{\link{discretized}}.
 #'
@@ -74,11 +74,11 @@ pdiscretized <-  function(q, distname = 'weibull', lower.tail = TRUE, log.p = FA
   }
 
   pdistname <- paste("p", distname, sep = "")
-  check_baseline(pdistname)
+  env <- check_baseline(pdistname, parent.frame())
 
-  pcontinuous <- function(q, distname, ...) {do.call(pdistname, list(q, ...))}
+  pcontinuous <- function(q, distname, ...) {do.call(pdistname, list(q, ...), envir = env)}
 
-  if(log.p && "log.p" %in% names(formals(get(pdistname, mode = "function"))))
+  if(log.p && "log.p" %in% names(formals(get(pdistname, envir = env, mode = "function"))))
   {
     return(pcontinuous(q + 1, pdistname, lower.tail = lower.tail, log.p = TRUE, ...))
   }

@@ -28,7 +28,7 @@ where \eqn{k = 0, 1, \ldots}{k = 0, 1, ...} for a baseline distribution on the p
 
 A value of \code{x} whose relative difference from an integer is at most \eqn{10^{-7}}{1e-7} is treated as that integer, since the difference is attributed to rounding error.
 
-The function \code{p<distname>} must exist and have a \code{lower.tail} argument; otherwise, an error is returned. The baseline distribution must be continuous. This is not checked: for a discrete baseline, such as \code{"pois"}, the results are not those of its discrete analogue.
+The function \code{p<distname>} must exist and have a \code{lower.tail} argument; otherwise, an error is returned. It is searched for as R does with any function: first where the call is made, which can be the inside of another function, and then in the workspace and in the attached packages. The baseline distribution must be continuous. This is not checked: for a discrete baseline, such as \code{"pois"}, the results are not those of its discrete analogue.
 
 This function only returns values of the probability mass function. To obtain the probability mass function itself, with the parameters of the baseline distribution as arguments, as required by packages such as \pkg{fitdistrplus}, use \code{\link{discretized}}.
 }

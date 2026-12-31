@@ -19,7 +19,7 @@ summary_discretized(
 
 \item{level}{confidence level, a number between 0 and 1. The default is 0.95.}
 
-\item{distname}{character string giving the name of the baseline continuous distribution, as in \code{\link{discretized}}. It is required if \code{object} is a vector; for a \code{"fitdist"} object, it is obtained from the generated functions.}
+\item{distname}{character string giving the name of the baseline continuous distribution, as in \code{\link{discretized}}. It is required if \code{object} is a vector; for a \code{"fitdist"} object, it is obtained from the generated functions, together with the place where the baseline was found when they were generated.}
 
 \item{vcov}{covariance matrix of the parameter estimates. For a \code{"fitdist"} object obtained by maximum likelihood, the default is the inverse of the observed information matrix at the estimates. For a vector, there is no default, and standard errors are returned only if \code{vcov} is given. If the matrix has row and column names, they must be those of the parameters, in any order; otherwise, the order of the estimates is assumed.}
 }

@@ -4,7 +4,8 @@ Title: Discrete Analogues of Continuous Distributions
 Version: 1.2.0
 License: GPL (>= 2)
 Date: 2026-12-31
-Authors@R: person("Josmar", "Mazucheli", role = c("aut", "cre"), email = "jmazucheli@gmail.com")
+Authors@R: person("Josmar", "Mazucheli", role = c("aut", "cre"), email = "jmazucheli@gmail.com",
+    comment = c(ORCID = "0000-0001-6740-0445"))
 Description: Evaluates the probability mass function, the cumulative distribution
     function and the quantile function, and generates random deviates, of the
     discrete analogue of a continuous distribution. The discrete analogue preserves
