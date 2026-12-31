@@ -5,7 +5,6 @@ This is a new submission.
 ## Test environments
 
 * Ubuntu 24.04, R 4.6.2 (`R CMD check --as-cran`)
-* Ubuntu 24.04, R 4.3.3 (`R CMD check`)
 
 ## R CMD check results
 

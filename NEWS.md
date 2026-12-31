@@ -1,7 +1,12 @@
 # continuous.to.discrete 1.2.0 (2026-12-31)
 
+## Changes that affect results
+
+* `ddiscretized()`, and the functions generated from it by `discretized()`, return zero at non-integer values, with a warning, as `dpois()`. Previous versions rounded these values down and returned the probability of the integer below. As a consequence, `fitdist()`, from the 'fitdistrplus' package, no longer fits a discretized distribution to non-integer data as if they had been rounded down: it stops with an error. `pdiscretized()` still rounds down, since P(Y <= q) = P(Y <= floor(q)).
+
 ## New features
 
+* `pdiscretized()`, and the functions generated from it by `discretized()`, have a `log.p` argument, which returns the logarithms of the probabilities. In `pdiscretized()`, it comes before the parameters of the baseline distribution, which should be given by name.
 * New function `summary_discretized()`: estimates the mean, P(Y = 0) and P(Y >= k) of a fitted discretized distribution, with standard errors and confidence intervals obtained by the delta method. It accepts an object returned by `fitdist()`, from the 'fitdistrplus' package, or the estimates and their covariance matrix. Means that are not finite are identified.
 
 ## Documentation

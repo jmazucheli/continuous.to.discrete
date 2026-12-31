@@ -12,7 +12,7 @@ discretized(distname, name = paste("d", distname, sep = ""))
 \item{name}{character string giving the name of the discretized distribution. The default adds the letter \code{d} to \code{distname}; for example, \code{"dweibull"} for the discrete Weibull distribution.}
 }
 \value{
-A named list with four functions, whose names are \code{name} preceded by \code{d}, \code{p}, \code{q} and \code{r}. For \code{distname = "weibull"}, they are \code{ddweibull}, \code{pdweibull}, \code{qdweibull} and \code{rdweibull}. After the first argument (\code{x}, \code{q}, \code{p} or \code{n}) and the parameters, the arguments are \code{log} for the first function, \code{lower.tail} for the second, and \code{lower.tail} and \code{log.p} for the third.
+A named list with four functions, whose names are \code{name} preceded by \code{d}, \code{p}, \code{q} and \code{r}. For \code{distname = "weibull"}, they are \code{ddweibull}, \code{pdweibull}, \code{qdweibull} and \code{rdweibull}. After the first argument (\code{x}, \code{q}, \code{p} or \code{n}) and the parameters, the arguments are \code{log} for the first function, and \code{lower.tail} and \code{log.p} for the second and the third.
 }
 \description{
 Creates the probability mass, cumulative distribution, quantile and random generation functions of the discrete analogue of a continuous distribution, obtained by the method of Nakagawa and Osaki (1975). The functions have the parameters of the baseline distribution as explicit arguments, so that they can be used by other packages, such as \pkg{fitdistrplus}.

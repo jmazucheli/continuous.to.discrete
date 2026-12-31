@@ -80,6 +80,44 @@ test_that("empty, missing, infinite and invalid arguments are handled", {
   expect_error(qdiscretized(0.5, "nonexistent"), "must be defined")
 })
 
+test_that("non-integer values have probability zero, with a warning", {
+  expect_warning(d <- ddiscretized(c(2, 2.5, 3, NA, -0.5), "exp", rate = 0.3), "non-integer")
+  expect_equal(d, c(dgeom(2, 1 - exp(-0.3)), 0, dgeom(3, 1 - exp(-0.3)), NA, 0))
+  expect_warning(d <- ddiscretized(2.5, "exp", rate = 1:3, log = TRUE), "non-integer")
+  expect_equal(d, rep(-Inf, 3))
+  expect_warning(d <- discretized("exp")$ddexp(2.5, rate = 0.3), "non-integer")
+  expect_equal(d, 0)
+
+  ## rounding error is not a non-integer value
+  expect_silent(d <- ddiscretized(c(3 - 1e-12, 3 + 1e-12, (0.1 + 0.2) * 10), "exp", rate = 0.3))
+  expect_equal(d, rep(dgeom(3, 1 - exp(-0.3)), 3))
+  expect_silent(ddiscretized(c(-Inf, Inf, NA), "norm"))
+
+  ## P(Y <= q) is defined for any q
+  expect_silent(p <- pdiscretized(c(2.5, -0.5), "exp", rate = 0.3))
+  expect_equal(p, c(pgeom(2, 1 - exp(-0.3)), 0))
+})
+
+test_that("log.p returns the logarithm of the cdf in both tails", {
+  k <- -5:15
+  for (dist in dists)
+  {
+    for (lower in c(TRUE, FALSE))
+    {
+      expect_equal(call_with(pdiscretized, k, dist$args, lower.tail = lower, log.p = TRUE),
+                   log(call_with(pdiscretized, k, dist$args, lower.tail = lower)))
+    }
+  }
+
+  ## finite when the probability is too small for double precision
+  expect_equal(pdiscretized(2999, "exp", rate = 1, lower.tail = FALSE, log.p = TRUE), -3000)
+
+  ## baseline without a log.p argument
+  in_workspace(list(pnolog = function(q, rate, lower.tail = TRUE) pexp(q, rate, lower.tail)), {
+    expect_equal(pdiscretized(0:5, "nolog", rate = 0.3, log.p = TRUE), log(pgeom(0:5, 1 - exp(-0.3))))
+  })
+})
+
 test_that("vectors of parameters are recycled", {
   expect_equal(ddiscretized(1, "exp", rate = 1:3), dgeom(1, 1 - exp(-(1:3))))
   expect_equal(qdiscretized(0.9, "exp", rate = c(0.1, 1)), qgeom(0.9, 1 - exp(-c(0.1, 1))))

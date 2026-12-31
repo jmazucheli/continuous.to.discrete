@@ -15,12 +15,12 @@
 #'
 #' Chakraborty, S. (2015). Generating discrete analogues of continuous probability distributions: a survey of methods and constructions. \emph{Journal of Statistical Distributions and Applications}, \bold{2}, 6. \doi{10.1186/s40488-015-0028-6}
 #'
-#' @param x vector of integers at which the pmf is evaluated. Non-integer values are rounded down.
+#' @param x vector of integers at which the pmf is evaluated. Non-integer values have probability zero and give a warning.
 #' @param distname character string giving the name of the baseline continuous distribution, without the \code{d}, \code{p}, \code{q} or \code{r} prefix (for example, \code{"weibull"}, the default, for the discrete Weibull and \code{"gamma"} for the discrete gamma distribution).
 #' @param log logical; if \code{TRUE}, the logarithm of the pmf is returned.
 #' @param ... parameters of the baseline continuous distribution, passed to its R functions. They should be given by name. Vectors of parameters are recycled as in the baseline functions.
 #'
-#' @return A numeric vector with the values of the pmf or, if \code{log = TRUE}, their logarithms. The pmf is zero outside the support. Missing values in \code{x} give \code{NA}, and invalid parameters give \code{NaN}, usually with a warning.
+#' @return A numeric vector with the values of the pmf or, if \code{log = TRUE}, their logarithms. The pmf is zero outside the support, including at non-integer values of \code{x}, for which a warning is given. Missing values in \code{x} give \code{NA}, and invalid parameters give \code{NaN}, usually with a warning.
 #'
 #' @seealso \code{\link{pdiscretized}}, \code{\link{qdiscretized}}, \code{\link{rdiscretized}}, \code{\link[stats]{Weibull}}.
 #'
@@ -28,6 +28,8 @@
 #' Let \eqn{Y = \lfloor X \rfloor}{Y = floor(X)}, where \eqn{X} has the baseline distribution, with survival function \eqn{S(\cdot\mid\boldsymbol{\theta})}{S(.|\theta)}. The pmf of \eqn{Y} is
 #' \deqn{P(Y = k) = S(k\mid\boldsymbol{\theta}) - S(k+1\mid\boldsymbol{\theta}),}{P(Y = k) = S(k|\theta) - S(k + 1|\theta),}
 #' where \eqn{k = 0, 1, \ldots}{k = 0, 1, ...} for a baseline distribution on the positive real line and \eqn{k = 0, \pm 1, \pm 2, \ldots}{k = 0, +/-1, +/-2, ...} for one on the whole real line. In the left tail, the equivalent form \eqn{F(k+1\mid\boldsymbol{\theta}) - F(k\mid\boldsymbol{\theta})}{F(k + 1|\theta) - F(k|\theta)}, where \eqn{F = 1 - S}, is used to avoid loss of precision. If the pmf is smaller than the smallest positive number represented in double precision, zero is returned, or \code{-Inf} if \code{log = TRUE}.
+#'
+#' A value of \code{x} whose relative difference from an integer is at most \eqn{10^{-7}}{1e-7} is treated as that integer, since the difference is attributed to rounding error.
 #'
 #' The function \code{p<distname>} must exist and have a \code{lower.tail} argument; otherwise, an error is returned. The baseline distribution must be continuous. This is not checked: for a discrete baseline, such as \code{"pois"}, the results are not those of its discrete analogue.
 #'
@@ -56,10 +58,9 @@
 #' @export
 ddiscretized <- function(x, distname = 'weibull', log = FALSE, ...)
 {
-  if(!isTRUE(all(x == floor(x))))
-  {
-    x <- floor(x)
-  }
+  ## relative differences up to 1e-7 are attributed to rounding error
+  nonint <- abs(x - round(x)) > 1e-7 * pmax(1, abs(x))
+  x <- round(x)
 
   pdistname <- paste("p", distname, sep = "")
   check_baseline(pdistname)
@@ -74,6 +75,11 @@ ddiscretized <- function(x, distname = 'weibull', log = FALSE, ...)
   if(length(left) > 0)
   {
     pmf[left] <- (cdf1 - suppressWarnings(pcontinuous(q = x, distname, lower.tail = TRUE, ...)))[left]
+  }
+  if(any(nonint, na.rm = TRUE))
+  {
+    warning("non-integer values in 'x': their probability is zero")
+    pmf[which(rep_len(nonint, length(pmf)) & !is.na(pmf))] <- 0
   }
   if(log) return(log(pmf)) else return(pmf)
 }
