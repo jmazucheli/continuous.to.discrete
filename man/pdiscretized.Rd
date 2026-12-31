@@ -30,7 +30,7 @@ With \code{log.p = TRUE}, the logarithm is computed by \code{p<distname>} if thi
 
 With \code{lower.tail = FALSE}, the probability is that of \eqn{Y > q}, as in the R distribution functions; \eqn{P(Y \geq k)}{P(Y >= k)} is obtained with \code{q = k - 1}.
 
-The function \code{p<distname>} must exist and have a \code{lower.tail} argument; otherwise, an error is returned. The baseline distribution must be continuous. This is not checked: for a discrete baseline, such as \code{"pois"}, the results are not those of its discrete analogue.
+The function \code{p<distname>} must exist and have a \code{lower.tail} argument; otherwise, an error is returned. It is searched for as R does with any function: first where the call is made, which can be the inside of another function, and then in the workspace and in the attached packages. The baseline distribution must be continuous. This is not checked: for a discrete baseline, such as \code{"pois"}, the results are not those of its discrete analogue.
 
 This function only returns values of the cumulative distribution function. To obtain the cumulative distribution function itself, with the parameters of the baseline distribution as arguments, as required by packages such as \pkg{fitdistrplus}, use \code{\link{discretized}}.
 }

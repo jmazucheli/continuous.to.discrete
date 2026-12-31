@@ -21,7 +21,9 @@
 #' @seealso \code{\link{ddiscretized}}, \code{\link{pdiscretized}}, \code{\link{qdiscretized}}, \code{\link{rdiscretized}}, \code{\link{summary_discretized}}.
 #'
 #' @details
-#' The parameters and their default values are taken from the arguments of \code{p<distname>}. Both \code{p<distname>} and \code{q<distname>} must follow the standard of the R distribution functions: they must be available in the workspace or in an attached package, have the vector of quantiles or probabilities as first argument, and have a \code{lower.tail} argument; otherwise, an error is returned. The generated functions call \code{\link{ddiscretized}}, \code{\link{pdiscretized}}, \code{\link{qdiscretized}} and \code{\link{rdiscretized}}, whose help pages describe the values returned in special cases. Only the parameters given by the user are passed on, so that alternative parameters, such as \code{rate} and \code{scale} of the gamma distribution, can be used. An error is returned if a parameter of the baseline has a name that would be confused with other arguments, such as \code{x}, \code{q}, \code{p}, \code{n} or \code{log}.
+#' The parameters and their default values are taken from the arguments of \code{p<distname>}. Both \code{p<distname>} and \code{q<distname>} must follow the standard of the R distribution functions: they must be available where \code{discretized} is called, in the workspace or in an attached package, have the vector of quantiles or probabilities as first argument, and have a \code{lower.tail} argument; otherwise, an error is returned. The generated functions call \code{\link{ddiscretized}}, \code{\link{pdiscretized}}, \code{\link{qdiscretized}} and \code{\link{rdiscretized}}, whose help pages describe the values returned in special cases. Only the parameters given by the user are passed on, so that alternative parameters, such as \code{rate} and \code{scale} of the gamma distribution, can be used. An error is returned if a parameter of the baseline has a name that would be confused with other arguments, such as \code{x}, \code{q}, \code{p}, \code{n} or \code{log}.
+#'
+#' The baseline distribution can be defined inside a function, as long as \code{discretized} is called directly in it. The generated functions keep access to that baseline and can be used after the function ends. If \code{discretized} is given as an argument to functions such as \code{\link{lapply}}, only the workspace and the attached packages are searched; in this case, use \code{lapply(x, function(i) discretized(i))}.
 #'
 #' The functions are returned in a list and are not assigned to the workspace. To compute values, they can be used directly from the list: for \code{dw <- discretized("weibull")}, \code{dw$ddweibull(0:5, shape = 1.5, scale = 3)} gives values of the probability mass function.
 #'
@@ -70,12 +72,14 @@
 discretized <- function(distname, name = paste("d", distname, sep = ""))
 {
   pdistname <- paste("p", distname, sep = "")
-  check_baseline(pdistname)
-  check_baseline(paste("q", distname, sep = ""))
+  ## where the function is called: the generated functions search the baseline from there
+  baseline_env <- parent.frame()
+  penv <- check_baseline(pdistname, baseline_env)
+  check_baseline(paste("q", distname, sep = ""), baseline_env)
   if (name == distname) stop("'name' must differ from 'distname'")
 
   ## parameters of the baseline distribution, with their default values
-  par <- formals(get(pdistname, mode = "function"))[-1]
+  par <- formals(get(pdistname, envir = penv, mode = "function"))[-1]
   par <- par[!(names(par) %in% c("lower.tail", "log.p", "..."))]
 
   ## these names would be confused with arguments of the package functions
@@ -92,19 +96,19 @@ discretized <- function(distname, name = paste("d", distname, sep = ""))
 
   dfun <- function(x, log = FALSE)
   {
-    do.call(ddiscretized, c(list(x = x, distname = distname, log = log), given(environment())))
+    do.call(ddiscretized, c(list(x = x, distname = distname, log = log), given(environment())), envir = baseline_env)
   }
   pfun <- function(q, lower.tail = TRUE, log.p = FALSE)
   {
-    do.call(pdiscretized, c(list(q = q, distname = distname, lower.tail = lower.tail, log.p = log.p), given(environment())))
+    do.call(pdiscretized, c(list(q = q, distname = distname, lower.tail = lower.tail, log.p = log.p), given(environment())), envir = baseline_env)
   }
   qfun <- function(p, lower.tail = TRUE, log.p = FALSE)
   {
-    do.call(qdiscretized, c(list(p = p, distname = distname, lower.tail = lower.tail, log.p = log.p), given(environment())))
+    do.call(qdiscretized, c(list(p = p, distname = distname, lower.tail = lower.tail, log.p = log.p), given(environment())), envir = baseline_env)
   }
   rfun <- function(n)
   {
-    do.call(rdiscretized, c(list(n = n, distname = distname), given(environment())))
+    do.call(rdiscretized, c(list(n = n, distname = distname), given(environment())), envir = baseline_env)
   }
 
   ## explicit arguments: the first one, the parameters and the logical ones
@@ -118,12 +122,16 @@ discretized <- function(distname, name = paste("d", distname, sep = ""))
   return(out)
 }
 
-## the baseline functions must follow the standard of the R distribution functions
-check_baseline <- function(fname)
+## the baseline functions must follow the standard of the R distribution functions.
+## Returns the environment where the search for the function succeeds
+check_baseline <- function(fname, env)
 {
-  if (!exists(fname, mode = "function")) stop("function '", fname, "' must be defined", call. = FALSE)
-  if (!("lower.tail" %in% names(formals(get(fname, mode = "function")))))
+  ## some environments, such as those created from baseenv(), do not lead to the workspace
+  if (!exists(fname, envir = env, mode = "function")) env <- globalenv()
+  if (!exists(fname, envir = env, mode = "function")) stop("function '", fname, "' must be defined", call. = FALSE)
+  if (!("lower.tail" %in% names(formals(get(fname, envir = env, mode = "function")))))
   {
     stop("function '", fname, "' must have a 'lower.tail' argument, as the R distribution functions", call. = FALSE)
   }
+  return(env)
 }

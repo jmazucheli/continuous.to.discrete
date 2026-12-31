@@ -16,7 +16,7 @@ Distributions discretized by this method in the literature include the Rayleigh 
 
 \details{
 
-The baseline distribution must have functions that follow the standard of the \eqn{d}, \eqn{p}, \eqn{q} and \eqn{r} functions of R, available in the \pkg{stats} package, in an attached package or in the workspace. Only \code{p<distname>} and \code{q<distname>} are called, and both must have a \code{lower.tail} argument. Distributions without these functions are not supported. The baseline must be continuous, which is not checked.
+The baseline distribution must have functions that follow the standard of the \eqn{d}, \eqn{p}, \eqn{q} and \eqn{r} functions of R, available in the \pkg{stats} package, in an attached package, in the workspace or, if a function of this package is called inside another function, in the latter. Only \code{p<distname>} and \code{q<distname>} are called, and both must have a \code{lower.tail} argument. Distributions without these functions are not supported. The baseline must be continuous, which is not checked.
 
 The following functions only return values associated with the discretized distribution, whose baseline is given by its name:
 

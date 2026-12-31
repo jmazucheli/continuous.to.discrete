@@ -46,5 +46,5 @@
 #' @export
 rdiscretized <-  function(n, distname = 'weibull', ...)
 {
-  qdiscretized(runif(n), distname, lower.tail = TRUE, ...)
+  do.call(qdiscretized, list(runif(n), distname, lower.tail = TRUE, ...), envir = parent.frame())
 }
