@@ -24,7 +24,7 @@
 #' @seealso \code{\link{ddiscretized}}, \code{\link{qdiscretized}}, \code{\link{rdiscretized}}, \code{\link[stats]{Weibull}}.
 #'
 #' @details
-#' Let \eqn{Y = \lfloor X \rfloor}{Y = floor(X)}, where \eqn{X} has the baseline distribution, with cdf \eqn{F(\cdot\mid\boldsymbol{\theta})}{F(.|\theta)} and survival function \eqn{S = 1 - F}. For any integer \eqn{k}, \eqn{P(Y \leq k) = F(k+1\mid\boldsymbol{\theta})}{P(Y <= k) = F(k + 1|\theta)} and \eqn{P(Y > k) = S(k+1\mid\boldsymbol{\theta})}{P(Y > k) = S(k + 1|\theta)}. Each tail is computed directly from the baseline function, which preserves the precision of small probabilities.
+#' Let \eqn{Y = \lfloor X \rfloor}{Y = floor(X)}, where \eqn{X} has the baseline distribution, with cdf \eqn{F(\cdot;\boldsymbol{\theta})}{F(.; \theta)} and survival function \eqn{S = 1 - F}. For any integer \eqn{k}, \eqn{P(Y \leq k) = F(k+1;\boldsymbol{\theta})}{P(Y <= k) = F(k + 1; \theta)} and \eqn{P(Y > k) = S(k+1;\boldsymbol{\theta})}{P(Y > k) = S(k + 1; \theta)}. Each tail is computed directly from the baseline function, which preserves the precision of small probabilities.
 #'
 #' With \code{log.p = TRUE}, the logarithm is computed by \code{p<distname>} if this function has a \code{log.p} argument, as the R distribution functions, so that it is finite even when the probability is too small to be represented in double precision. Otherwise, the logarithm of the probability is taken, which is \code{-Inf} in this case.
 #'

@@ -26,8 +26,8 @@
 #' @seealso \code{\link{discretized}}, \code{\link{ddiscretized}}, \code{\link{pdiscretized}}.
 #'
 #' @details
-#' Let \eqn{Y = \lfloor X \rfloor}{Y = floor(X)}, where \eqn{X} has the baseline distribution, with survival function \eqn{S(\cdot\mid\boldsymbol{\theta})}{S(.|\theta)} and \eqn{F = 1 - S}. Then \eqn{P(Y \geq k) = S(k\mid\boldsymbol{\theta})}{P(Y >= k) = S(k|\theta)} and
-#' \deqn{E(Y) = \sum_{k=1}^{\infty} S(k\mid\boldsymbol{\theta}) - \sum_{k=-\infty}^{0} F(k\mid\boldsymbol{\theta}),}{E(Y) = sum_{k >= 1} S(k|\theta) - sum_{k <= 0} F(k|\theta),}
+#' Let \eqn{Y = \lfloor X \rfloor}{Y = floor(X)}, where \eqn{X} has the baseline distribution, with survival function \eqn{S(\cdot;\boldsymbol{\theta})}{S(.; \theta)} and \eqn{F = 1 - S}. Then \eqn{P(Y \geq k) = S(k;\boldsymbol{\theta})}{P(Y >= k) = S(k; \theta)} and
+#' \deqn{E(Y) = \sum_{k=1}^{\infty} S(k;\boldsymbol{\theta}) - \sum_{k=-\infty}^{0} F(k;\boldsymbol{\theta}),}{E(Y) = sum_{k >= 1} S(k; \theta) - sum_{k <= 0} F(k; \theta),}
 #' where the second sum is zero for a baseline distribution on the positive real line. In general, \eqn{E(Y)} differs from \eqn{E(X)}.
 #'
 #' Up to \eqn{10^5}{100000} terms of each sum are added directly; the remaining ones are replaced by an integral with the Euler-Maclaurin correction. The rate of decay of the tail is used to identify means that are not finite, which are returned as \code{Inf}, \code{-Inf} or, if both sums diverge, \code{NaN}, without confidence limits.

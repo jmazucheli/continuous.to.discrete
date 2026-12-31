@@ -15,6 +15,7 @@
 * The help page of `discretized()` no longer uses `lower` in the 'fitdistrplus' example. In 'fitdistrplus' 1.2-6, if `lower` or `upper` is given, the standard errors returned by `fitdist()` are computed at the starting values and may be wrong; the estimates are not affected. `summary_discretized()` recomputes the covariance matrix at the estimates.
 * The help pages describe the values returned in special cases (missing values, limits of the support, very small probabilities), the properties of the discretized distribution and the known limitations, including those of the use with 'fitdistrplus'.
 * The discrete variable is denoted by Y, and the continuous one by X, in all help pages.
+* The dependence on the parameters is written with a semicolon, as in S(y; theta), instead of a vertical bar, since the parameters are fixed and not conditioning variables.
 * Added this file.
 
 # continuous.to.discrete 1.1.0 (2026-12-31)

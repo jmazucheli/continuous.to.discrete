@@ -24,9 +24,9 @@ A numeric vector of quantiles. Missing values in \code{p} give \code{NA}. Probab
 Evaluates the quantile function of the discrete analogue of a continuous distribution, obtained by the method of Nakagawa and Osaki (1975).
 }
 \details{
-Let \eqn{Y = \lfloor X \rfloor}{Y = floor(X)}, where \eqn{X} has the baseline distribution, with cumulative distribution function \eqn{F(\cdot\mid\boldsymbol{\theta})}{F(.|\theta)} and quantile function \eqn{Q(\cdot\mid\boldsymbol{\theta})}{Q(.|\theta)}. The quantile of \eqn{Y} is the smallest integer \eqn{k} such that \eqn{P(Y \leq k) = F(k+1\mid\boldsymbol{\theta}) \geq p}{P(Y <= k) = F(k + 1|\theta) >= p}, that is,
-\deqn{k = \lceil Q(p\mid\boldsymbol{\theta}) \rceil - 1,}{k = ceiling(Q(p|\theta)) - 1,}
-where \eqn{\lceil\cdot\rceil}{ceiling} denotes the ceiling function. It is not the integer part of \eqn{Q(p\mid\boldsymbol{\theta})}{Q(p|\theta)} when the latter is an integer.
+Let \eqn{Y = \lfloor X \rfloor}{Y = floor(X)}, where \eqn{X} has the baseline distribution, with cumulative distribution function \eqn{F(\cdot;\boldsymbol{\theta})}{F(.; \theta)} and quantile function \eqn{Q(\cdot;\boldsymbol{\theta})}{Q(.; \theta)}. The quantile of \eqn{Y} is the smallest integer \eqn{k} such that \eqn{P(Y \leq k) = F(k+1;\boldsymbol{\theta}) \geq p}{P(Y <= k) = F(k + 1; \theta) >= p}, that is,
+\deqn{k = \lceil Q(p;\boldsymbol{\theta}) \rceil - 1,}{k = ceiling(Q(p; \theta)) - 1,}
+where \eqn{\lceil\cdot\rceil}{ceiling} denotes the ceiling function. It is not the integer part of \eqn{Q(p;\boldsymbol{\theta})}{Q(p; \theta)} when the latter is an integer.
 
 For \eqn{p = 0} and \eqn{p = 1}, the limits of the support are returned, which can be infinite; for example, 0 and 9 for the uniform distribution on \eqn{(0, 10)}. With \code{log.p = TRUE}, \code{p} is replaced by \code{exp(p)}, so that values below about \eqn{-745} are treated as \eqn{p = 0}.
 
