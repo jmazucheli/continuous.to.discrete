@@ -2,7 +2,7 @@
 
 ## Changes that affect results
 
-* `ddiscretized()`, and the functions generated from it by `discretized()`, return zero at non-integer values, with a warning, as `dpois()`. Previous versions rounded these values down and returned the probability of the integer below. As a consequence, `fitdist()`, from the 'fitdistrplus' package, no longer fits a discretized distribution to non-integer data as if they had been rounded down: it stops with an error. `pdiscretized()` still rounds down, since P(Y <= q) = P(Y <= floor(q)).
+* `ddiscretized()`, and the functions generated from it by `discretized()`, return zero at non-integer values, with a warning, as `dpois()`. Previous versions rounded these values down and returned the probability of the integer below. As a consequence, `fitdist()`, from the 'fitdistrplus' package, no longer fits a discretized distribution to non-integer data as if they had been rounded down: the likelihood is zero for such data. In 'fitdistrplus' 1.2-6, this does not stop `fitdist()`: it returns the starting values as estimates, without standard errors, and the warnings are the only sign of the problem. Check that the data are integers before the fit. `pdiscretized()` still rounds down, since P(Y <= q) = P(Y <= floor(q)).
 
 ## New features
 

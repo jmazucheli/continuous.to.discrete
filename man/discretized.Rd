@@ -34,6 +34,7 @@ Call \code{fitdist} with \code{discrete = TRUE} and with the starting values in 
 \itemize{
 \item If \code{lower} or \code{upper} is given, the Hessian matrix is evaluated at the starting values. The estimates are not affected, but the standard errors, including those shown by \code{summary}, may be wrong. \code{\link{summary_discretized}} recomputes them at the estimates.
 \item \code{method = "qme"} is not recommended: the quantiles are integers, the objective function is piecewise constant, and the starting values may be returned as estimates.
+\item The data must be integers; check them before the fit, for example with \code{all(x == round(x))}. If any value is not an integer, the likelihood is zero for all parameter values, but \code{fitdist} does not stop: it returns the starting values as estimates, without standard errors and with \code{convergence} equal to zero. The warnings about non-integer values are the sign of this problem.
 \item In \code{fitdistcens}, an observation right-censored at \eqn{k}, that is, \eqn{Y \geq k}{Y >= k}, must be given with \code{left = k - 1} and \code{right = NA}, since its contribution to the likelihood is the probability that \eqn{Y} exceeds \code{left}.
 }
 }
