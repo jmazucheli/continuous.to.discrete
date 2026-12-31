@@ -16,6 +16,8 @@ Description: Evaluates the probability mass function, the cumulative distributio
     distribution as explicit arguments, for use with packages such as 'fitdistrplus'.
     The mean and probabilities of a fitted distribution are estimated with confidence
     intervals obtained by the delta method.
+URL: https://github.com/jmazucheli/continuous.to.discrete
+BugReports: https://github.com/jmazucheli/continuous.to.discrete/issues
 Depends: R (>= 3.0.2)
 Imports: stats
 Suggests: fitdistrplus (>= 1.0-6), knitr, rmarkdown, testthat (>= 3.0.0)
