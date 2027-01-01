@@ -127,3 +127,51 @@ NULL
 #' mean(goals > 0)
 #' dg$pdgumbel(0, mu = -10.10, sigma = 17.59, lower.tail = FALSE)
 NULL
+
+#' @name strikes
+#' @aliases strikes
+#' @docType data
+#' @keywords datasets
+#'
+#' @title Outbreaks of strikes in the coal mining industry of the United Kingdom, 1948-1959
+#'
+#' @description Numbers of outbreaks of strikes in periods of four weeks. It is an example of underdispersion: the variance is smaller than the mean.
+#'
+#' @usage strikes
+#'
+#' @format An integer vector of length 156, one value for each period.
+#'
+#' @details
+#' The data were obtained from the table of frequencies given by Alzaatreh, Lee and Famoye (2012), who attribute them to Consul (1989) and, originally, to Kendall (1961). The last class of that table is \dQuote{4 or more}, with a single observation, which is recorded here as 4. The order in time is not given in that table, and the values are in increasing order.
+#'
+#' @source
+#' Alzaatreh, A., Lee, C., Famoye, F. (2012). On the discrete analogues of continuous distributions. \emph{Statistical Methodology}, \bold{9}(6), 589--603. \doi{10.1016/j.stamet.2012.03.003}
+#'
+#' @seealso \code{\link{discretized}}.
+#'
+#' @examples
+#'
+#' c(mean = mean(strikes), variance = var(strikes))
+#'
+#' ## generalized exponential distribution, defined by the user
+#'
+#' pgexp <- function(q, shape, rate, lower.tail = TRUE)
+#' {
+#'   logF <- shape * log1p(-exp(-rate * pmax(q, 0)))
+#'   if (lower.tail) exp(logF) else -expm1(logF)
+#' }
+#' qgexp <- function(p, shape, rate, lower.tail = TRUE)
+#' {
+#'   logF <- if (lower.tail) log(p) else log1p(-p)
+#'   -log(-expm1(logF / shape)) / rate
+#' }
+#' dge <- discretized('gexp')
+#'
+#' ## observed and expected frequencies, with the maximum likelihood estimates
+#' ## of the parameters, and expected frequencies of the Poisson distribution
+#'
+#' n <- length(strikes)
+#' cbind(y = 0:4, observed = tabulate(strikes + 1, 5),
+#'       gexp = round(n * dge$ddgexp(0:4, shape = 4.80, rate = 1.493), 1),
+#'       poisson = round(n * dpois(0:4, mean(strikes)), 1))
+NULL
