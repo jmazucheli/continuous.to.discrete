@@ -25,4 +25,5 @@ Suggests: fitdistrplus (>= 1.0-6), knitr, rmarkdown, testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Encoding: UTF-8
+LazyData: true
 Config/roxygen2/version: 8.1.0

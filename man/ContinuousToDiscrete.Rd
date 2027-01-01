@@ -36,6 +36,8 @@ The following function helps to interpret a fitted distribution, whose parameter
 
 \code{\link{summary_discretized}}: mean, \eqn{P(Y = 0)} and \eqn{P(Y \geq y)}{P(Y >= y)}, with standard errors and confidence intervals.
 
+The data sets \code{\link{cysts}}, \code{\link{goals}} and \code{\link{cran_names}} are used in the examples of their help pages.
+
 A complete analysis is shown in \code{vignette("discretized-distributions", package = "continuous.to.discrete")}. The changes in each version are listed by \code{news(package = "continuous.to.discrete")}.
 }
 

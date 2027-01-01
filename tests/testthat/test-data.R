@@ -1,0 +1,12 @@
+test_that("the data sets have the documented values", {
+  expect_type(cysts, "integer")
+  expect_equal(tabulate(cysts + 1L), c(65, 14, 10, 6, 4, 2, 2, 2, 1, 1, 1, 2))
+  expect_type(goals, "integer")
+  expect_length(goals, 20)
+  expect_equal(sum(goals), 0)
+  expect_equal(range(goals), c(-30, 56))
+  expect_type(cran_names, "character")
+  expect_length(cran_names, 26226)
+  expect_false(anyDuplicated(cran_names) > 0)
+  expect_equal(min(nchar(cran_names)), 2)
+})
