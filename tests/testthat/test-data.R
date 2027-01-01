@@ -5,6 +5,8 @@ test_that("the data sets have the documented values", {
   expect_length(goals, 20)
   expect_equal(sum(goals), 0)
   expect_equal(range(goals), c(-30, 56))
+  expect_type(strikes, "integer")
+  expect_equal(tabulate(strikes + 1L), c(46, 76, 24, 9, 1))
   expect_type(cran_names, "character")
   expect_length(cran_names, 26226)
   expect_false(anyDuplicated(cran_names) > 0)
