@@ -122,6 +122,17 @@ test_that("NaN is returned, with a warning, where the baseline survival function
   for (dist in dists) expect_silent(call_with(ddiscretized, -400:2000, dist$args))
 })
 
+test_that("quantiles do not depend on errors of the baseline at p = 0, p = 1 and q = 0", {
+  pwrong <- function(q, rate = 1, lower.tail = TRUE) replace(pexp(q, rate, lower.tail), q <= 0, 0)
+  qwrong <- function(p, rate = 1, lower.tail = TRUE) replace(qexp(p, rate, lower.tail), p == 0 | p == 1, Inf)
+  p <- c(0.01, 0.2, 0.5, 0.9, 0.999)
+  for (lower in c(TRUE, FALSE))
+  {
+    expect_equal(qdiscretized(p, "wrong", lower.tail = lower, rate = 0.3),
+                 qgeom(p, 1 - exp(-0.3), lower.tail = lower))
+  }
+})
+
 test_that("log.p returns the logarithm of the cdf in both tails", {
   k <- -5:15
   for (dist in dists)
