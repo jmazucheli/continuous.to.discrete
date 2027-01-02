@@ -16,7 +16,7 @@ ddiscretized(x, distname = "weibull", log = FALSE, ...)
 \item{...}{parameters of the baseline continuous distribution, passed to its R functions. They should be given by name. Vectors of parameters are recycled as in the baseline functions.}
 }
 \value{
-A numeric vector with the values of the pmf or, if \code{log = TRUE}, their logarithms. The pmf is zero outside the support, including at non-integer values of \code{x}, for which a warning is given. Missing values in \code{x} give \code{NA}, and invalid parameters give \code{NaN}, usually with a warning.
+A numeric vector with the values of the pmf or, if \code{log = TRUE}, their logarithms. The pmf is zero outside the support, including at non-integer values of \code{x}, for which a warning is given. Missing values in \code{x} give \code{NA}, and invalid parameters give \code{NaN}, usually with a warning. \code{NaN} is also returned, with a warning, if the baseline survival function increases; see Details.
 }
 \description{
 Evaluates the probability mass function (pmf) of the discrete analogue of a continuous distribution, obtained by the method of Nakagawa and Osaki (1975).
@@ -29,6 +29,8 @@ where \eqn{k = 0, 1, \ldots}{k = 0, 1, ...} for a baseline distribution on the p
 A value of \code{x} whose relative difference from an integer is at most \eqn{10^{-7}}{1e-7} is treated as that integer, since the difference is attributed to rounding error.
 
 The function \code{p<distname>} must exist and have a \code{lower.tail} argument; otherwise, an error is returned. It is searched for as R does with any function: first where the call is made, which can be the inside of another function, and then in the workspace and in the attached packages. The baseline distribution must be continuous. This is not checked: for a discrete baseline, such as \code{"pois"}, the results are not those of its discrete analogue.
+
+A survival function cannot increase. If \eqn{S(k;\boldsymbol{\theta}) < S(k+1;\boldsymbol{\theta})}{S(k; \theta) < S(k + 1; \theta)}, \code{p<distname>} has an error, or is not accurate at these points, and the difference would be a negative probability. In this case, \code{NaN} is returned, with a warning, instead of a corrected value. Differences up to \eqn{10^{-8}}{1e-8} are attributed to rounding error. This occurs, for example, at \eqn{k = 0} if \code{p<distname>(0, lower.tail = FALSE)} returns zero for a positive distribution, for which the correct value is one. Other errors of the baseline functions are not detected.
 
 This function only returns values of the probability mass function. To obtain the probability mass function itself, with the parameters of the baseline distribution as arguments, as required by packages such as \pkg{fitdistrplus}, use \code{\link{discretized}}.
 }

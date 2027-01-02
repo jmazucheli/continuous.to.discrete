@@ -98,6 +98,30 @@ test_that("non-integer values have probability zero, with a warning", {
   expect_equal(p, c(pgeom(2, 1 - exp(-0.3)), 0))
 })
 
+test_that("NaN is returned, with a warning, where the baseline survival function increases", {
+  ## exponential with S(0) = 0 instead of S(0) = 1
+  pwrong <- function(q, rate = 1, lower.tail = TRUE) replace(pexp(q, rate, lower.tail), q <= 0, 0)
+  qwrong <- function(p, rate = 1, lower.tail = TRUE) qexp(p, rate, lower.tail)
+  right <- dgeom(1:5, 1 - exp(-0.3))
+
+  expect_warning(d <- ddiscretized(0:5, "wrong", rate = 0.3), "increases")
+  expect_identical(d[1], NaN)
+  expect_equal(d[-1], right)
+  expect_warning(d <- ddiscretized(0:5, "wrong", log = TRUE, rate = 0.3), "increases")
+  expect_identical(d[1], NaN)
+  expect_equal(d[-1], log(right))
+  dw <- discretized("wrong")
+  expect_warning(d <- dw$ddwrong(0, rate = 0.3), "increases")
+  expect_identical(d, NaN)
+
+  ## no warning at the other points, nor for rounding error in the tails
+  expect_silent(d <- ddiscretized(1:5, "wrong", rate = 0.3))
+  p1mF <- function(q, lower.tail = TRUE) if (lower.tail) pnorm(q) else 1 - pnorm(q)
+  expect_silent(d <- ddiscretized(-50:50, "1mF"))
+  expect_equal(d, ddiscretized(-50:50, "norm"), tolerance = 1e-12)
+  for (dist in dists) expect_silent(call_with(ddiscretized, -400:2000, dist$args))
+})
+
 test_that("log.p returns the logarithm of the cdf in both tails", {
   k <- -5:15
   for (dist in dists)
