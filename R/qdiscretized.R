@@ -28,7 +28,7 @@
 #'
 #' For \eqn{p = 0} and \eqn{p = 1}, the limits of the support are returned, which can be infinite; for example, 0 and 9 for the uniform distribution on \eqn{(0, 10)}. With \code{log.p = TRUE}, \code{p} is replaced by \code{exp(p)}, so that values below about \eqn{-745} are treated as \eqn{p = 0}.
 #'
-#' The function \code{q<distname>} must exist and have a \code{lower.tail} argument; otherwise, an error is returned. It is searched for as R does with any function: first where the call is made, which can be the inside of another function, and then in the workspace and in the attached packages. If \code{p<distname>} also exists, it is used to correct rounding errors in the quantile. The baseline distribution must be continuous. This is not checked: for a discrete baseline, such as \code{"pois"}, the results are not those of its discrete analogue.
+#' The functions \code{q<distname>} and \code{p<distname>} must exist and have a \code{lower.tail} argument; otherwise, an error is returned. They are searched for as R does with any function: first where the call is made, which can be the inside of another function, and then in the workspace and in the attached packages. \code{p<distname>} is used to correct rounding errors in the quantile and to find the first support point. The baseline distribution must be continuous. This is not checked: for a discrete baseline, such as \code{"pois"}, the results are not those of its discrete analogue.
 #'
 #' This function only returns values of the quantile function. To obtain the quantile function itself, with the parameters of the baseline distribution as arguments, as required by packages such as \pkg{fitdistrplus}, use \code{\link{discretized}}.
 #'
@@ -55,6 +55,7 @@ qdiscretized <-  function(p, distname = 'weibull', lower.tail = TRUE, log.p = FA
 {
   qdistname <- paste("q", distname, sep = "")
   env <- check_baseline(qdistname, parent.frame())
+  check_baseline(paste("p", distname, sep = ""), env)
 
   qcontinuous <-   function(p, distname, ...) {do.call(qdistname, list(p, ...), envir = env)}
   if(log.p) p <- exp(p)
@@ -62,23 +63,18 @@ qdiscretized <-  function(p, distname = 'weibull', lower.tail = TRUE, log.p = FA
   ## smallest integer k such that P(Y <= k) = F(k + 1) >= p
   qtf <- ceiling(qcontinuous(p, distname, lower.tail = lower.tail, ...)) - 1
 
-  ## the baseline quantile may miss an integer by rounding error: check against the cdf
-  if (exists(paste("p", distname, sep = ""), envir = env, mode = "function"))
+  ## the baseline quantile may miss an integer by rounding error: check against the cdf.
+  ## P(Y <= k) > 0 is required, so that p = 0 gives the first support point
+  fuzz <- 64 * .Machine$double.eps
+  cdf <- function(k, lower.tail) suppressWarnings(do.call(pdiscretized, list(k, distname, lower.tail = lower.tail, ...), envir = env))
+  reached <- function(k)
   {
-    fuzz <- 64 * .Machine$double.eps
-    reached <- function(k)
-    {
-      prob <- suppressWarnings(do.call(pdiscretized, list(k, distname, lower.tail = lower.tail, ...), envir = env))
-      if(lower.tail) prob >= p * (1 - fuzz) else prob <= p * (1 + fuzz)
-    }
-    down <- which(is.finite(qtf) & reached(qtf - 1))
-    qtf[down] <- qtf[down] - 1
-    up <- which(is.finite(qtf) & !reached(qtf))
-    qtf[up] <- qtf[up] + 1
+    prob <- cdf(k, lower.tail)
+    cdf(k, TRUE) > 0 & (if(lower.tail) prob >= p * (1 - fuzz) else prob <= p * (1 + fuzz))
   }
-
-  ## no quantile lies below the first support point; some packages do not accept p = 0 or p = 1
-  lower <- tryCatch(floor(suppressWarnings(qcontinuous(if(lower.tail) 0 else 1, distname, lower.tail = lower.tail, ...))),
-                    error = function(e) -Inf)
-  return(pmax(qtf, lower))
+  down <- which(is.finite(qtf) & reached(qtf - 1))
+  qtf[down] <- qtf[down] - 1
+  up <- which(is.finite(qtf) & !reached(qtf))
+  qtf[up] <- qtf[up] + 1
+  return(qtf)
 }

@@ -30,7 +30,7 @@ where \eqn{\lceil\cdot\rceil}{ceiling} denotes the ceiling function. It is not t
 
 For \eqn{p = 0} and \eqn{p = 1}, the limits of the support are returned, which can be infinite; for example, 0 and 9 for the uniform distribution on \eqn{(0, 10)}. With \code{log.p = TRUE}, \code{p} is replaced by \code{exp(p)}, so that values below about \eqn{-745} are treated as \eqn{p = 0}.
 
-The function \code{q<distname>} must exist and have a \code{lower.tail} argument; otherwise, an error is returned. It is searched for as R does with any function: first where the call is made, which can be the inside of another function, and then in the workspace and in the attached packages. If \code{p<distname>} also exists, it is used to correct rounding errors in the quantile. The baseline distribution must be continuous. This is not checked: for a discrete baseline, such as \code{"pois"}, the results are not those of its discrete analogue.
+The functions \code{q<distname>} and \code{p<distname>} must exist and have a \code{lower.tail} argument; otherwise, an error is returned. They are searched for as R does with any function: first where the call is made, which can be the inside of another function, and then in the workspace and in the attached packages. \code{p<distname>} is used to correct rounding errors in the quantile and to find the first support point. The baseline distribution must be continuous. This is not checked: for a discrete baseline, such as \code{"pois"}, the results are not those of its discrete analogue.
 
 This function only returns values of the quantile function. To obtain the quantile function itself, with the parameters of the baseline distribution as arguments, as required by packages such as \pkg{fitdistrplus}, use \code{\link{discretized}}.
 }
